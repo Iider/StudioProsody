@@ -1,0 +1,2 @@
+numpy==1.26.4
+praat-parselmouth==0.4.7
