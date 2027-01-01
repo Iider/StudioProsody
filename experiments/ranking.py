@@ -3,9 +3,56 @@
 import numpy as np
 from scipy.stats import rankdata
 
+# text reading plan on speaker percentiles, in order: speed, range, emphasis, activation, chunking
+TARGETS = np.array(
+    [
+        [0.50, 0.70, 0.63, 0.70, 0.46],
+        [0.52, 0.42, 0.40, 0.42, 0.46],
+        [0.52, 0.56, 0.56, 0.54, 0.54],
+        [0.50, 0.66, 0.75, 0.62, 0.60],
+        [0.53, 0.65, 0.64, 0.57, 0.58],
+        [0.42, 0.48, 0.61, 0.46, 0.48],
+    ]
+)
+
+TOLERANCE = 0.12
+
 
 def scaled(x):
     return rankdata(x, method="average") / len(x)
+
+
+def tempo_profile(speed, predicted):
+    """使用同一讲述人的全库百分位，避免入围后再算百分位改变速度含义。"""
+    if (
+        np.shape(speed) != np.shape(predicted)
+        or not np.isfinite([speed, predicted]).all()
+    ):
+        raise ValueError("语速数据与索引不符或含无效值")
+    return 0.6 * scaled(speed) + 0.4 * scaled(predicted)
+
+
+def on_tempo(values, line):
+    return np.abs(values - TARGETS[line, 0]) <= TOLERANCE + 1e-12
+
+
+def shortlist(ordered, rows, tempo, line):
+    """先保留句式优先的 24 条，再给速度合适的录音 12 个名额。"""
+    if tempo is None:
+        return ordered[:36]
+    fits = on_tempo(tempo, line)
+    extra = [k for k in ordered[24:] if fits[k]]
+    extra.sort(key=lambda k: rows[k]["status"] != "已验收")
+    # 同等验收状态下保持原句式顺序，名额未用满时从原列表补足。
+    return list(dict.fromkeys(ordered[:24] + extra[:12] + ordered[24:]))[:36]
+
+
+def check_order(rows, embeddings, heads):
+    expected = [r["id"] for r in rows]
+    if list(embeddings["id"]) != expected or (
+        "id" in heads and list(heads["id"]) != expected
+    ):
+        raise ValueError("索引与声音特征顺序不同")
 
 
 def rank(rows, ctx, cos, heads):
@@ -17,7 +64,7 @@ def rank(rows, ctx, cos, heads):
     speed = np.array([r["chars_per_sec"] for r in rows])
 
     # One speaker: percentile scales, combining correlated evidence before ranking.
-    tempo = 0.6 * scaled(speed) + 0.4 * scaled(heads["TEMP"])
+    tempo = tempo_profile(speed, heads["TEMP"])
     span = 0.65 * scaled(12 * np.log2(hz[:, 2] / hz[:, 0])) + 0.35 * scaled(
         heads["RANG"]
     )
@@ -30,17 +77,7 @@ def rank(rows, ctx, cos, heads):
             scaled(heads["CHNK"]),
         ]
     )
-    # text reading plan on speaker percentiles, in order: speed, range, emphasis, activation, chunking
-    targets = np.array(
-        [
-            [0.50, 0.70, 0.63, 0.70, 0.46],
-            [0.52, 0.42, 0.40, 0.42, 0.46],
-            [0.52, 0.56, 0.56, 0.54, 0.54],
-            [0.50, 0.66, 0.75, 0.62, 0.60],
-            [0.53, 0.65, 0.64, 0.57, 0.58],
-            [0.42, 0.48, 0.61, 0.46, 0.48],
-        ]
-    )
+    targets = TARGETS
     lists = []
     for i, plan in enumerate(ctx):
         cand = plan["candidates"]
@@ -48,12 +85,17 @@ def rank(rows, ctx, cos, heads):
             o.get("id", rows[o["k"]]["id"]) != rows[o["k"]]["id"] for o in cand
         ):
             raise ValueError("候选为空或与索引错位")
+        if plan.get("require_tempo"):
+            fits = on_tempo(tempo, i)
+            cand = [o for o in cand if fits[o["k"]]]
+            if not cand:
+                raise ValueError(f"第 {i + 1} 句无符合语速范围的参考录音")
         ids = np.array([o["k"] for o in cand])
         text = np.array([o["struct"] for o in cand])
         q = np.array([o["q"] for o in cand])
         x = features[ids]
         dist = np.average(
-            np.maximum(abs(x - targets[i]) - 0.12, 0),
+            np.maximum(abs(x - targets[i]) - TOLERANCE, 0),
             axis=1,
             weights=[0.27, 0.18, 0.23, 0.20, 0.12],
         )

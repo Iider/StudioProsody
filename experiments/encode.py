@@ -130,7 +130,7 @@ def main():
                 .squeeze()
                 .numpy()
             )
-    np.savez(output / "voice.npz", **heads)
+    np.savez(output / "voice.npz", id=[r["id"] for r in rows], **heads)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,11 @@ import json
 from pathlib import Path
 
 import numpy as np
-from ranking import rank
+
+if __package__:
+    from .ranking import check_order, rank
+else:
+    from ranking import check_order, rank
 
 
 def main():
@@ -20,8 +24,7 @@ def main():
 
     ctx = json.loads((p / "context.json").read_text("utf8"))["plans"]
     with np.load(p / "emb.npz") as data, np.load(p / "voice.npz") as heads:
-        if list(data["id"]) != [r["id"] for r in rows]:
-            raise ValueError("索引与录音向量顺序不同")
+        check_order(rows, data, heads)
         cos = data["audio"] @ data["query"].T
         lists, best = rank(rows, ctx, cos, heads)
     for i, a in enumerate(best):

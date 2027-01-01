@@ -7,12 +7,31 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .ranking import check_order, on_tempo, shortlist, tempo_profile
+else:
+    from ranking import check_order, on_tempo, shortlist, tempo_profile
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--script", type=Path, required=True, help="UTF-8 六行稿件")
     parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument(
+        "--balanced", action="store_true", help="从语速范围内补充最多 12 个候选"
+    )
+    parser.add_argument(
+        "--accepted-only", action="store_true", help="只用清单中的已验收片段"
+    )
+    parser.add_argument(
+        "--tempo-lines",
+        type=int,
+        nargs="+",
+        choices=range(1, 7),
+        default=[],
+        help="仅从速度区间内选样的句序，从 1 开始",
+    )
     args = parser.parse_args()
     p = args.run
     p.mkdir(exist_ok=True, parents=True)
@@ -71,6 +90,10 @@ def main():
         ],
     ]
 
+    if args.balanced or 3 in args.tempo_lines:
+        # 转述期待应有意愿线索。单独出现条件从句，无法判断是在祝愿还是警告。
+        patterns[2][0] = r"希望|期待|盼望|愿意|想要|想让|愿望|期望|祝愿"
+
     def quality(r):
         t = r["text"]
         return (
@@ -122,9 +145,39 @@ def main():
         )
         return x
 
-    pool = [k for k, r in enumerate(rows) if quality(r)]
+    pool = [
+        k
+        for k, r in enumerate(rows)
+        if quality(r) and (not args.accepted_only or r["status"] == "已验收")
+    ]
+    tempo = None
+    if args.balanced or args.tempo_lines:
+        with np.load(p / "emb.npz") as emb, np.load(p / "voice.npz") as heads:
+            check_order(rows, emb, heads)
+            tempo = tempo_profile([r["chars_per_sec"] for r in rows], heads["TEMP"])
+    openings = []
+    if args.balanced or 1 in args.tempo_lines:
+        # 开场要有招呼、介绍或原录音开头的证据，避免后文转折靠语速挤到第一。
+        openings = [
+            k
+            for k in pool
+            if rows[k]["start_ms"] < 20000
+            or any(re.search(pat, rows[k]["text"]) for pat in patterns[0])
+        ]
     print("pool", len(pool))
-    short = [sorted(pool, key=lambda k: -compat(i, k))[:36] for i in range(6)]
+    short = []
+    for i in range(6):
+        eligible = openings if i == 0 and len(openings) >= 5 else pool
+        ordered = sorted(eligible, key=lambda k: -compat(i, k))
+        keys = shortlist(
+            ordered,
+            rows,
+            tempo if args.balanced or i + 1 in args.tempo_lines else None,
+            i,
+        )
+        if i + 1 in args.tempo_lines and not on_tempo(tempo[keys], i).any():
+            raise SystemExit(f"第 {i + 1} 句无符合语速范围的参考录音")
+        short.append(keys)
     if len(pool) < 6:
         raise SystemExit("通过初筛的录音不足六条")
     path = args.model
@@ -177,6 +230,7 @@ def main():
             result.append(
                 {
                     "goal": goals[i],
+                    "require_tempo": i + 1 in args.tempo_lines,
                     "text": lines[i],
                     "candidates": [
                         {"k": k, "id": rows[k]["id"], "struct": compat(i, k), "q": q}
@@ -192,7 +246,16 @@ def main():
                 ],
             )
     (p / "context.json").write_text(
-        json.dumps({"pool": len(pool), "plans": result}, ensure_ascii=False, indent=1),
+        json.dumps(
+            {
+                "pool": len(pool),
+                "balanced": args.balanced,
+                "accepted_only": args.accepted_only,
+                "plans": result,
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
         encoding="utf8",
     )
 
