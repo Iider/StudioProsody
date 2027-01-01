@@ -4,6 +4,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/ROADMAP.md
 !/工具/
 /工具/*
 !/工具/*.py
@@ -14,6 +15,7 @@
 !/文档/建库流程.md
 !/文档/排序实验.md
 !/文档/评测方法.md
+!/文档/开发详报.md
 !/experiments/
 /experiments/*
 !/experiments/*.py
