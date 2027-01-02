@@ -5,6 +5,15 @@
 !/.gitattributes
 !/README.md
 !/ROADMAP.md
+!/AGENTS.md
+!/CHANGELOG.md
+!/docs/
+/docs/*
+!/docs/人声提取与轻度降噪方案.md
+!/docs/用 IndexTTS 合成语音微调 GPT-SoVITS V4 方案.md
+!/docs/changes/
+/docs/changes/*
+!/docs/changes/2027-01-02-新增Orca配音工作台.md
 !/frontend-demo/
 /frontend-demo/*
 !/frontend-demo/README.md
