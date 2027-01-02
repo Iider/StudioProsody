@@ -1,0 +1,304 @@
+.conf-page {
+  container: conf / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--o-text);
+  background: var(--o-bg);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.conf-bar,
+.conf-tabs,
+.conf-tabs button,
+.conf-actions,
+.conf-warning,
+.conf-segment,
+.conf-test,
+.conf-test span,
+.conf-key,
+.conf-note,
+.conf-ends {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.conf-bar {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--o-line);
+  padding: 0 20px;
+  flex: none;
+  background: var(--o-panel);
+}
+.conf-tabs {
+  height: 48px;
+  gap: 21px;
+}
+.conf-tabs button {
+  height: 100%;
+  font-weight: 500;
+  position: relative;
+  top: 1px;
+  color: var(--o-muted);
+  border-bottom: 2px solid transparent;
+}
+.conf-tabs button:hover {
+  color: var(--o-text);
+}
+.conf-tabs button[data-state='active'] {
+  border-color: var(--o-blue);
+  color: var(--o-text);
+  font-weight: 550;
+}
+.conf-pending {
+  font-size: 12px;
+  color: var(--o-muted);
+}
+.conf-bar .o-btn {
+  height: 29px;
+}
+.conf-actions .o-btn svg,
+.conf-controls .o-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.conf-page .conf-error,
+.conf-warning {
+  color: var(--o-red);
+}
+.conf-warning {
+  flex: none;
+  justify-content: center;
+  padding: 6px;
+  background: color-mix(in srgb, var(--o-red) 8%, var(--o-bg));
+  font-size: 12px;
+}
+.conf-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(24px, 4cqi, 50px) 24px;
+}
+.conf-form,
+.conf-note {
+  width: min(100%, 740px);
+  margin-inline: auto;
+}
+.conf-form h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.conf-form p,
+.conf-note,
+.conf-ends,
+.conf-key span {
+  font-size: 12px;
+  color: var(--o-muted);
+}
+.conf-form > p {
+  margin: 0 0 22px;
+  font-size: 13px;
+}
+.conf-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 29%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  border-top: 1px solid var(--o-line);
+  padding: 18px 0;
+}
+.conf-label {
+  font-weight: 500;
+  font-size: 14px;
+}
+.conf-controls {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.conf-segment {
+  gap: 3px;
+  border-radius: 7px;
+  background: var(--o-panel);
+  padding: 3px;
+  border: 1px solid var(--o-line);
+}
+.conf-segment .o-btn {
+  font-weight: 400;
+  color: var(--o-muted);
+  min-width: 0;
+  gap: 7px;
+  padding-inline: 5px;
+  height: 29px;
+  flex: 1;
+  border-radius: 4px;
+}
+.conf-segment .o-btn[aria-pressed='true'] {
+  background: var(--o-selected);
+  color: var(--o-text);
+  font-weight: 550;
+}
+.conf-key {
+  gap: 10px;
+  color: var(--o-muted);
+}
+.conf-key span {
+  color: var(--o-faint);
+}
+.conf-controls blockquote {
+  font-size: 15px;
+  line-height: 1.8;
+  border-left: 2px solid var(--o-blue);
+  padding-left: 11px;
+  margin: 0;
+}
+.conf-test {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.conf-controls blockquote ~ .conf-test {
+  margin-top: 6px;
+}
+.conf-test span {
+  font-size: 12px;
+  color: var(--o-green);
+  gap: 6px;
+}
+.conf-voice,
+.conf-strength {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.conf-controls .o-btn[data-variant='outline'] {
+  border: 1px solid var(--o-line);
+  color: var(--o-text);
+  background: var(--o-bg);
+}
+.conf-controls .o-btn[data-variant='outline']:hover {
+  background: var(--o-hover);
+}
+.conf-voice .o-btn {
+  height: 34px;
+}
+.conf-strength > span {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.conf-strength > span > span:first-child {
+  position: relative;
+  height: 4px;
+  background: var(--o-surface);
+  border-radius: 2px;
+  flex: 1;
+}
+.conf-strength > span > span:first-child > span {
+  position: absolute;
+  height: 100%;
+  background: var(--o-blue);
+  border-radius: inherit;
+}
+.conf-strength [role='slider'] {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--o-text);
+  border: 2px solid var(--o-bg);
+  box-shadow: 0 0 0 1px var(--o-line);
+}
+.conf-strength [role='slider']:focus-visible {
+  outline: 2px solid var(--o-blue);
+  outline-offset: 2px;
+}
+.conf-strength output {
+  color: var(--o-blue);
+  width: 40px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.conf-ends {
+  justify-content: space-between;
+  padding-right: 50px;
+  margin-top: -5px;
+}
+.conf-note {
+  align-items: flex-start;
+  padding-top: 16px;
+  border-top: 1px solid var(--o-line);
+}
+.conf-note svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+@container conf (max-width: 620px) {
+  .conf-bar {
+    padding-inline: 14px;
+  }
+  .conf-tabs {
+    gap: 15px;
+  }
+  .conf-tabs button {
+    gap: 6px;
+  }
+  .conf-pending {
+    display: none;
+  }
+  .conf-scroll {
+    padding: 18px;
+  }
+  .conf-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 14px 0;
+  }
+  .conf-form > p {
+    margin-bottom: 15px;
+  }
+}
+@container conf (max-width: 460px) {
+  .conf-bar {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .conf-tabs {
+    flex: auto;
+    gap: 13px;
+    height: 44px;
+  }
+  .conf-actions:has(.conf-pending) {
+    width: 100%;
+    padding: 8px 0;
+    border-top: 1px solid var(--o-line);
+  }
+  .conf-pending {
+    display: block;
+    margin-right: auto;
+  }
+  .conf-scroll {
+    padding-inline: 14px;
+  }
+  .conf-segment .o-btn svg {
+    display: none;
+  }
+  .conf-actions .o-btn {
+    padding-inline: 7px;
+  }
+}
+@container conf (max-width: 355px) {
+  .conf-tabs button > svg:first-child,
+  .conf-actions .o-btn svg {
+    display: none;
+  }
+  .conf-pending {
+    font-size: 11px;
+  }
+}

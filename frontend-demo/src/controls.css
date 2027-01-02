@@ -1,0 +1,284 @@
+.oc-input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--o-line);
+  border-radius: 6px;
+  background: var(--o-bg);
+  color: var(--o-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.oc-input::placeholder {
+  color: var(--o-faint);
+}
+.oc-input:hover {
+  border-color: var(--o-faint);
+}
+.oc-input:focus,
+.oc-input[data-state='open'] {
+  border-color: var(--o-blue);
+  outline: none;
+}
+.oc-input[aria-invalid='true'] {
+  border-color: var(--o-red);
+}
+.oc-select,
+.oc-option,
+.oc-tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.oc-select,
+.oc-option {
+  justify-content: space-between;
+  text-align: left;
+}
+.oc-select > span:first-child,
+.oc-option > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.oc-select svg {
+  color: var(--o-muted);
+}
+.oc-options {
+  z-index: 94;
+  min-width: var(--radix-select-trigger-width);
+  max-width: calc(100vw - 18px);
+  max-height: min(315px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  border: 1px solid var(--o-line);
+  border-radius: 8px;
+  box-shadow: 0 9px 28px #0003;
+  background: var(--o-panel);
+  color: var(--o-text);
+  font-size: 13px;
+  padding: 4px;
+}
+.oc-options > div > svg {
+  margin: 2px auto;
+}
+.oc-option {
+  padding: 7px 9px;
+  outline: none;
+  min-height: 33px;
+  border-radius: 5px;
+}
+.oc-option[data-highlighted] {
+  background: var(--o-hover);
+}
+.oc-option[data-state='checked'] {
+  color: var(--o-blue);
+  background: var(--o-soft);
+}
+.oc-tick {
+  font-size: 13px;
+  min-height: 25px;
+}
+.oc-tick > button {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 1px solid var(--o-faint);
+  border-radius: 4px;
+  background: var(--o-bg);
+}
+.oc-tick > button[data-state='checked'] {
+  background: var(--o-text);
+  border-color: var(--o-text);
+  color: var(--o-bg);
+}
+.oc-dialog {
+  z-index: 70;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(510px, calc(100% - 22px));
+  max-height: calc(100dvh - 36px);
+  display: flex;
+  flex-direction: column;
+  background: var(--o-panel);
+  color: var(--o-text);
+  border: 1px solid var(--o-line);
+  border-radius: 11px;
+  box-shadow: 0 15px 58px #0005;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow: hidden;
+}
+.oc-dialog.wide {
+  width: min(620px, calc(100% - 22px));
+}
+.oc-dialog > header,
+.oc-dialog > footer,
+.draft-caption,
+.export-option,
+.sp-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.oc-dialog > header {
+  padding: 10px 13px 10px 20px;
+  border-bottom: 1px solid var(--o-line);
+}
+.oc-dialog > header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.oc-dialog > header .o-btn {
+  color: var(--o-muted);
+}
+.oc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px;
+}
+.oc-body > p[id],
+.oc-dialog .form-note,
+.draft-caption span,
+.export-option > span {
+  font-size: 13px;
+  color: var(--o-muted);
+}
+.oc-dialog > footer {
+  justify-content: flex-end;
+  padding: 13px 20px;
+  border-top: 1px solid var(--o-line);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oc-dialog > footer button {
+  height: 32px;
+}
+.oc-dialog .oc-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--o-muted);
+  min-width: 0;
+}
+.oc-dialog .choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.oc-dialog .draft-caption {
+  font-size: 13px;
+}
+.oc-dialog .draft-caption strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.oc-dialog .draft-caption span {
+  flex: none;
+}
+.oc-dialog .draft-caption .o-btn {
+  color: var(--o-blue);
+}
+.oc-dialog .oc-script-entry {
+  display: grid;
+  gap: 7px;
+}
+.oc-dialog .oc-script-entry textarea {
+  min-height: 140px;
+  height: clamp(140px, 23vh, 204px);
+  padding: 9px 12px;
+  line-height: 1.8;
+  resize: vertical;
+  font-size: 14px;
+}
+.oc-dialog .form-note {
+  font-size: 12px;
+}
+.oc-dialog .sp-hint {
+  font-size: 13px;
+  background: var(--o-bg);
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+  color: var(--o-muted);
+}
+.oc-dialog .sp-hint b {
+  color: var(--o-text);
+  font-weight: 550;
+}
+.oc-dialog .sp-hint .o-btn {
+  color: var(--o-blue);
+}
+.oc-dialog .export-option {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--o-line);
+}
+.oc-dialog .export-option .oc-tick {
+  flex: 1;
+  font-size: 14px;
+}
+@media (max-width: 540px) {
+  .oc-dialog {
+    max-height: calc(100dvh - 18px);
+  }
+  .oc-body {
+    padding: 14px;
+    gap: 12px;
+  }
+  .oc-dialog > header,
+  .oc-dialog > footer {
+    padding: 9px 13px;
+  }
+  .oc-dialog > footer {
+    gap: 5px;
+  }
+  .oc-dialog > footer button {
+    padding-inline: 9px;
+  }
+  .oc-dialog .choices {
+    gap: 10px;
+  }
+  .oc-dialog .sp-hint {
+    padding: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .oc-dialog .choices {
+    grid-template-columns: 1fr;
+  }
+  .oc-dialog > footer button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+}
+
+.oc-divider {
+  width: 1px;
+  flex: none;
+  position: relative;
+  touch-action: none;
+  cursor: col-resize;
+  background: var(--o-line);
+  z-index: 2;
+}
+.oc-divider:before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+}
+.oc-divider:is(:active, :hover, :focus-visible) {
+  background: var(--o-blue);
+  box-shadow: 0 0 0 1px var(--o-blue);
+}

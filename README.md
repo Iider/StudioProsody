@@ -10,6 +10,7 @@
 
 |部分|可以做什么|
 |---|---|
+|[前端交互 Demo](frontend-demo/README.md)|统一的 Orca 风格工作台，体验逐句校对、语气库验收、模型设置和模拟导出，无需模型或服务器|
 |[建库](文档/建库流程.md)|从 WAV、校对稿和字幕生成带上下文、音高、响度、停顿的索引，核对备份|
 |[选样实验](experiments/README.md)|为六句讲解稿联合选择不重复的录音，可[按语速筛选参考](experiments/README.md#4-按语速筛选参考录音)|
 |[合成示例](experiments/render_indextts.py)|可选用本机 IndexTTS 2.5，以独立的音色和语气样本逐句合成|

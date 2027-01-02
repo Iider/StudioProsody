@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+:root {
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+button:not([disabled]),
+[role='button']:not([aria-disabled='true']),
+select {
+  cursor: pointer;
+}
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+}
+button:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--o-blue);
+  outline-offset: 3px;
+}
+svg.lucide {
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+  }
+}
